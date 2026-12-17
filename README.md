@@ -28,9 +28,9 @@ class AvaneeshJoshi:
 ### `~/projects` // Featured Builds
 | Project | Architecture & Impact | Stack |
 | :--- | :--- | :--- |
+| 🔗 **URL Shortener** *(Click Analytics Backend)* | Modular FastAPI service with Redis cache-aside `307` redirects (300s TTL, Postgres fallback, invalidation on delete) and per-hit click logging; paginated `LEFT JOIN` analytics over B-Tree-indexed tables and pooled `psycopg` connections. Secured with `bcrypt` + JWT (live DB role lookup), RBAC with per-owner isolation, Pydantic `HttpUrl` validation against non-HTTP schemes, and Redis `INCR`/`EXPIRE` rate limiting (`429`). <br><br>**[🚀 Live Demo](https://url-shortener-7io6.onrender.com/)** · [💻 Repo](https://github.com/Avaneesh635/Url_Shortener) <br>Admin login: `Sam` / `Killbill@1162` | `Python` `FastAPI` `PostgreSQL` `Redis` `pytest` |
+| 🎫 **Support Ticket System** *(RBAC Backend API)* | Relational schema (users, tickets, threaded comments) with foreign keys, cascade deletes, and explicit B-Tree indexes; paginated, status-filtered listing via JOINs and a customer/agent RBAC model with ownership checks. Redis cache-aside stats (60s TTL, invalidated on every write), rate limiting on login and ticket creation, and live role verification so promotions apply immediately. <br><br>**[🚀 Live Demo](https://support-ticket-system-7m84.onrender.com/)** · [💻 Repo](https://github.com/Avaneesh635/Support-Ticket-System) <br>Admin login: `Sam` / `Killbill@1162` | `Python` `FastAPI` `PostgreSQL` `Redis` `pytest` |
 | 🧠 **DocOps** *(Stateful Retrieval & Semantic Caching API)* | Fault-tolerant FastAPI backend with a stateful execution graph (`retrieve → reason → verify`) that dynamically alters query strategies on validation failure, fronted by a Redis semantic cache over PostgreSQL (`pgvector` HNSW index) with strict I/O and prompt-injection guardrails. | `Python` `FastAPI` `PostgreSQL` `pgvector` `Redis` |
-| 🌙 **Luna** *(Sandboxed Local IPC & Automation Engine)* | Offline-first desktop backend runtime with zero cloud dependency, gating OS-level file and calendar automation behind consent modals and an isolated `ContextBridge` IPC layer. | `TypeScript` `Electron` `Node.js` |
-| ⚙️ **Automated Operations & Routing Pipeline** | Consolidated 5+ operational workflows into an event-driven routing pipeline, cutting manual processing time by ~70% (`2+ hrs` to `<5 min`) via automated classification and priority queues. | `n8n` `Webhooks` `REST APIs` |
 
 ---
 
@@ -49,9 +49,9 @@ class AvaneeshJoshi:
 ```bash
 PORT        STATE    SERVICE
 Languages   open     Python, TypeScript, SQL
-Backend     open     FastAPI, Pydantic, AsyncIO, REST APIs, TCP/RESP Networking
+Backend     open     FastAPI, Pydantic, AsyncIO, REST APIs, JWT/bcrypt Auth, RBAC, TCP/RESP Networking
 Databases   open     PostgreSQL, pgvector (HNSW Indexing), Redis
-Testing/Ops open     pytest, structlog, Git, GitHub Actions, n8n, Webhooks
+Testing/Ops open     pytest, structlog, Git, GitHub Actions
 ```
 
 ---
