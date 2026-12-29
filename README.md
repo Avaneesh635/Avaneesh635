@@ -16,9 +16,9 @@
 #!/usr/bin/env python3
 class AvaneeshJoshi:
     def __init__(self):
-        self.role = "Backend Software Engineer | Python, Distributed Systems & Data Infrastructure"
+        self.role = "Backend Software Engineer | Python, Go, Distributed Systems & Data Infrastructure"
         self.focus = ["Backend APIs", "Distributed Systems", "Data Infrastructure", "Deterministic Testing"]
-        self.track_record = "Independently scoped, architected, and shipped 3+ production backend & automation services."
+        self.track_record = "I scope, design and ship backend and automation services end-to-end."
         self.open_source = "22 merged PRs as Collaborator & Core Contributor on E2E-Self-Heal."
         self.status = "Open to Full-Time Roles & Relocation"
 ```
@@ -26,21 +26,22 @@ class AvaneeshJoshi:
 ---
 
 ### `~/projects` // Featured Builds
-| Project | Architecture & Impact | Stack |
+| Project | Problem → What I Built | Stack |
 | :--- | :--- | :--- |
-| 🔗 **URL Shortener** *(Click Analytics Backend)* | Modular FastAPI service with Redis cache-aside `307` redirects (300s TTL, Postgres fallback, invalidation on delete) and per-hit click logging; paginated `LEFT JOIN` analytics over B-Tree-indexed tables and pooled `psycopg` connections. Secured with `bcrypt` + JWT (live DB role lookup), RBAC with per-owner isolation, Pydantic `HttpUrl` validation against non-HTTP schemes, and Redis `INCR`/`EXPIRE` rate limiting (`429`). <br><br>**[🚀 Live Demo](https://url-shortener-7io6.onrender.com/)** · [💻 Repo](https://github.com/Avaneesh635/Url_Shortener) <br>Admin login: `Sam` / `Killbill@1162` | `Python` `FastAPI` `PostgreSQL` `Redis` `pytest` |
-| 🎫 **Support Ticket System** *(RBAC Backend API)* | Relational schema (users, tickets, threaded comments) with foreign keys, cascade deletes, and explicit B-Tree indexes; paginated, status-filtered listing via JOINs and a customer/agent RBAC model with ownership checks. Redis cache-aside stats (60s TTL, invalidated on every write), rate limiting on login and ticket creation, and live role verification so promotions apply immediately. <br><br>**[🚀 Live Demo](https://support-ticket-system-7m84.onrender.com/)** · [💻 Repo](https://github.com/Avaneesh635/Support-Ticket-System) <br>Admin login: `Sam` / `Killbill@1162` | `Python` `FastAPI` `PostgreSQL` `Redis` `pytest` |
-| 🧠 **DocOps** *(Stateful Retrieval & Semantic Caching API)* | Fault-tolerant FastAPI backend with a stateful execution graph (`retrieve → reason → verify`) that dynamically alters query strategies on validation failure, fronted by a Redis semantic cache over PostgreSQL (`pgvector` HNSW index) with strict I/O and prompt-injection guardrails. | `Python` `FastAPI` `PostgreSQL` `pgvector` `Redis` |
+| 🏠 **Mini Airbnb** *(Rental Platform Backend, in progress)* | Secure accounts and roles that change immediately, even for already-issued tokens: bcrypt, expiring JWTs and a live role check in Gin middleware. Schema ready for listings, bookings and payments; those APIs are next. <br><br>[💻 Repo](https://github.com/Avaneesh635/mini-airbnb-backend) | `Go` `Gin` `PostgreSQL` `pgx` `JWT` |
+| 🔗 **URL Shortener** *(Click Analytics Backend)* | Short links with usage visibility: Redis cache-aside skips the URL lookup on repeat redirects, every click is logged, and owners get paginated analytics. JWT auth, per-owner RBAC, URL validation and rate limiting block abuse. <br><br>**[🚀 Live Demo](https://url-shortener-7io6.onrender.com/)** · [💻 Repo](https://github.com/Avaneesh635/Url_Shortener) | `Python` `FastAPI` `PostgreSQL` `Redis` `pytest` |
+| 🎫 **Support Ticket System** *(RBAC Backend API)* | Organised customer and agent conversations without leaking tickets across users: threaded comments, ownership checks and live role verification, plus a Redis-cached stats endpoint invalidated on every write. <br><br>**[🚀 Live Demo](https://support-ticket-system-7m84.onrender.com/)** · [💻 Repo](https://github.com/Avaneesh635/Support-Ticket-System) | `Python` `FastAPI` `PostgreSQL` `Redis` `pytest` |
+| 🧠 **DocOps** *(Stateful Retrieval & Semantic Caching API)* | Catches weak answers with a `retrieve → reason → verify` loop that rewrites the query on failure. A Redis semantic cache skips repeat agent runs, and pattern-based screening blocks common prompt injections. <br><br>[💻 Repo](https://github.com/Avaneesh635/DocOps-Agent) | `Python` `FastAPI` `LangGraph` `PostgreSQL` `pgvector` `Redis` |
 
 ---
 
 ### `sudo ./open_source.sh` // Contributions
 **E2E-Self-Heal** *(Python, Playwright, Pydantic, structlog, pytest)*
 *Collaborator & Core Contributor — 22 Merged PRs*
-- **State Persistence (`SnapshotStore`):** Built persistent `SnapshotStore` with strict Pydantic schemas, `structlog` logging, and a custom exception hierarchy for deterministic runtime state (rated **"Core Feature"** by maintainer).
-- **Sync/Async Network Interception (`MatchScorer`):** Engineered Playwright Mock Injector supporting sync/async runtimes via route interception, paired with a deterministic `MatchScorer` for network-mock replay (rated **"Core Feature"**).
-- **Verification Gateways (`run_shadow()`):** Architected end-to-end replay orchestration (`run_shadow()`) and an offline verification gate executing deterministic state validation before patches hit live tests.
-- **Automated Testing:** Authored 70+ unit and integration tests in `pytest` across CLI commands, selector verification, and sandboxed execution modules.
+- **State Persistence (`SnapshotStore`):** Made runtime state predictable and failures traceable with strict Pydantic schemas, `structlog` logging and custom exceptions (rated **"Core Feature"** by maintainer).
+- **Network Mocking (`MatchScorer`):** Made network behaviour replayable across sync and async runtimes with a Playwright Mock Injector and a deterministic `MatchScorer` (rated **"Core Feature"**).
+- **Patch Safety (`run_shadow()`):** Kept unverified patches away from live tests with replay orchestration and an offline verification gate.
+- **Regression Protection:** Covered CLI commands, selector verification and sandboxed execution with unit and integration tests in `pytest`.
 - [🔗 Repository: Lee-Dongwook/E2E-Self-Heal](https://github.com/Lee-Dongwook/E2E-Self-Heal)
 
 ---
@@ -48,8 +49,8 @@ class AvaneeshJoshi:
 ### `nmap -sV skills.local` // Tech Stack
 ```bash
 PORT        STATE    SERVICE
-Languages   open     Python, TypeScript, SQL
-Backend     open     FastAPI, Pydantic, AsyncIO, REST APIs, JWT/bcrypt Auth, RBAC, TCP/RESP Networking
+Languages   open     Python, Go, TypeScript, SQL
+Backend     open     FastAPI, Gin, Pydantic, AsyncIO, REST APIs, JWT/bcrypt Auth, RBAC, TCP/RESP Networking
 Databases   open     PostgreSQL, pgvector (HNSW Indexing), Redis
 Testing/Ops open     pytest, structlog, Git, GitHub Actions
 ```
